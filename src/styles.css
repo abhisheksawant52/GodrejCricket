@@ -2478,3 +2478,7 @@ main>section:not(.hero){scroll-margin-top:124px}
 .sticky-quick-nav a[href="#rules"]{color:#ff9bc7}
 @media(max-width:760px){.cricket-rules{padding:38px 0 48px}.rules-grid{grid-template-columns:1fr;gap:10px}.rules-card-wide,.rules-safety{grid-column:auto}.rules-card{padding:16px}.rules-card ul{font-size:12px}.cricket-rules-heading p{font-size:12px}.rules-ball{width:54px;height:54px;font-size:24px}}
 @media(max-width:480px){.cricket-rules-heading{align-items:flex-start}.rules-ball{width:43px;height:43px;font-size:20px}.rules-signoff{padding:14px;font-size:12px}}
+.hero-rules-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:0 16px;border:1px solid rgba(255,155,199,.72);border-radius:4px;background:linear-gradient(115deg,rgba(255,90,167,.2),rgba(131,19,79,.42));color:#ffe5f0;font-size:12px;font-weight:800;box-shadow:0 7px 22px rgba(255,62,157,.13);transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.hero-rules-button:hover{transform:translateY(-2px);border-color:#ffd5e7;background:linear-gradient(115deg,rgba(255,90,167,.34),rgba(131,19,79,.62));box-shadow:0 10px 27px rgba(255,62,157,.25)}
+.hero-rules-button:focus-visible{outline:3px solid #ffd5e7;outline-offset:3px}
+@media(max-width:620px){.hero-rules-button{min-height:44px;padding:0 12px;font-size:11px}}
