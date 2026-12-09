@@ -1015,7 +1015,8 @@ return <div className="site-shell">
         <div className="featured-teams-heading"><span>MEET THE TEAMS</span><a href="#teams">View all ten <ArrowRight size={14} /></a></div>
         <div className="featured-teams-track"><div className="featured-teams-marquee"><div className="featured-team-group">{teams.map(team => <a className="featured-team-chip" href="#teams" key={team.short} style={{'--team-accent': team.color}} aria-label={`${team.name}, ${team.category} team`}><img src={team.logo} alt="" loading="lazy" decoding="async" /><span>{team.name}</span></a>)}</div><div className="featured-team-group" aria-hidden="true">{teams.map(team => <a className="featured-team-chip" href="#teams" tabIndex={-1} key={`loop-${team.short}`} style={{'--team-accent': team.color}}><img src={team.logo} alt="" loading="lazy" decoding="async" /><span>{team.name}</span></a>)}</div></div></div>
       </section>
-      <SponsorShowcase />
+      <section className="matchday wrap" id="schedule"><div className="matchday-left"><div className="section-tag">GNPL 2026 / SUNDAY, 13 DECEMBER</div><h2>THE MATCH<br /><em>SCHEDULE.</em></h2><p>21 league matches at Gopinath Munde Turf, Mumbai. First match starts at 8:00 AM.</p><a href="#match-fixtures" className="button button-lime schedule-glow">View Match Schedule <ArrowRight size={17} /></a></div><div className="fixture-list" id="match-fixtures">{fixtures.map(([time,home,away,overs],i)=>{const a=teams.find(t=>t.name===home),b=teams.find(t=>t.name===away);return <article className="fixture-card" key={`${time}-${i}`}><div className="fixture-meta"><strong>{time}</strong><span>13 DEC · {overs} OVERS</span></div><div className="fixture-side"><img src={a.logo} alt={`${a.name} logo`} loading="lazy"/><strong>{a.name}</strong></div><span className="fixture-vs">VS</span><div className="fixture-side away"><strong>{b.name}</strong><img src={b.logo} alt={`${b.name} logo`} loading="lazy"/></div></article>})}</div></section>
+            <SponsorShowcase />
       
       <section className="auction-update wrap" id="auction-update" aria-labelledby="auction-update-title">
         <div className="auction-update-card">
@@ -1127,7 +1128,7 @@ return <div className="site-shell">
         </div>
         <p className="rules-signoff">🤝 Play fair, respect each other and enjoy the spirit of cricket! <strong>GNPL 2026 is more than a game — it’s sportsmanship, friendship and community bonding.</strong></p>
       </section>
-      <section className="matchday wrap" id="schedule"><div className="matchday-left"><div className="section-tag">GNPL 2026 / SUNDAY, 13 DECEMBER</div><h2>THE MATCH<br /><em>SCHEDULE.</em></h2><p>21 league matches at Gopinath Munde Turf, Mumbai. First match starts at 8:00 AM.</p><a href="#match-fixtures" className="button button-lime schedule-glow">View Match Schedule <ArrowRight size={17} /></a></div><div className="fixture-list" id="match-fixtures">{fixtures.map(([time,home,away,overs],i)=>{const a=teams.find(t=>t.name===home),b=teams.find(t=>t.name===away);return <article className="fixture-card" key={`${time}-${i}`}><div className="fixture-meta"><strong>{time}</strong><span>13 DEC · {overs} OVERS</span></div><div className="fixture-side"><img src={a.logo} alt={`${a.name} logo`} loading="lazy"/><strong>{a.name}</strong></div><span className="fixture-vs">VS</span><div className="fixture-side away"><strong>{b.name}</strong><img src={b.logo} alt={`${b.name} logo`} loading="lazy"/></div></article>})}</div></section>
+
 
     </main>
 
