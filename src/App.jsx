@@ -10,6 +10,9 @@ import { isPublicRegistrationClosed } from './registrationPolicy.js';
 import { createPortal } from 'react-dom';
 
 
+const fixtures = [
+['08:00','Preetam Paltan','Nest Sanskriti',5],['08:30','Prudentech Power Panthers','Nest Warriors',5],['09:00','Bigtrip Royal Lions','Black Thunder',5],['09:30','Preetam Paltan','Nest Warriors',5],['10:00','Black Thunder','Nest Sanskriti',5],['10:30','Prudentech Power Panthers','Bigtrip Royal Lions',5],['11:00','Prudentech Power Leopards','Prisha Smash Queens',6],['11:30','Preetam Paltan','Black Thunder',5],['12:00','Prudentech Power Leopards','Prisha Smash Queens',6],['12:30','Bigtrip Royal Lions','Nest Warriors',5],['13:00','Prudentech Power Leopards','Prisha Smash Queens',6],['13:30','Prudentech Power Panthers','Nest Sanskriti',5],['14:30','Preetam Paltan','Bigtrip Royal Lions',5],['15:00','Ashish Knight Riders','Titan Thunder',6],['15:30','Prudentech Power Panthers','Black Thunder',5],['16:00','Ashish Knight Riders','Titan Thunder',6],['16:30','Nest Warriors','Nest Sanskriti',5],['17:00','Ashish Knight Riders','Titan Thunder',6],['17:30','Preetam Paltan','Prudentech Power Panthers',5],['18:00','Bigtrip Royal Lions','Nest Sanskriti',5],['18:30','Black Thunder','Nest Warriors',5],
+];
 export const teams = [
   ['Prudentech Power Panthers', 'PPP', '#a855f7', 'Men', '01_PrudenTech_Power_Panthers_Men.png', 'Dr Ketan Chawdaa'],
   ['Prudentech Power Leopards', 'PPL', '#f59e0b', 'Women', '02_PrudenTech_Power_Leopards_Women.png', 'Dr Ketan Chawdaa'],
@@ -1124,7 +1127,7 @@ return <div className="site-shell">
         </div>
         <p className="rules-signoff">🤝 Play fair, respect each other and enjoy the spirit of cricket! <strong>GNPL 2026 is more than a game — it’s sportsmanship, friendship and community bonding.</strong></p>
       </section>
-      <section className="matchday wrap" id="schedule"><div className="matchday-left"><div className="section-tag">04 / SAVE THE FEELING</div><h2>THE CROWD.<br /><em>THE CRACK.</em><br />THE CHEER.</h2><p>One boundary can bring the whole neighbourhood to its feet. Get ready for a season worth showing up for.</p><a href="#teams" className="button button-lime">Meet the teams <ArrowRight size={17} /></a></div></section>
+      <section className="matchday wrap" id="schedule"><div className="matchday-left"><div className="section-tag">GNPL 2026 / SUNDAY, 13 DECEMBER</div><h2>THE MATCH<br /><em>SCHEDULE.</em></h2><p>21 league matches at Gopinath Munde Turf, Mumbai. First match starts at 8:00 AM.</p><a href="#match-fixtures" className="button button-lime schedule-glow">View Match Schedule <ArrowRight size={17} /></a></div><div className="fixture-list" id="match-fixtures">{fixtures.map(([time,home,away,overs],i)=>{const a=teams.find(t=>t.name===home),b=teams.find(t=>t.name===away);return <article className="fixture-card" key={`${time}-${i}`}><div className="fixture-meta"><strong>{time}</strong><span>13 DEC · {overs} OVERS</span></div><div className="fixture-side"><img src={a.logo} alt={`${a.name} logo`} loading="lazy"/><strong>{a.name}</strong></div><span className="fixture-vs">VS</span><div className="fixture-side away"><strong>{b.name}</strong><img src={b.logo} alt={`${b.name} logo`} loading="lazy"/></div></article>})}</div></section>
 
     </main>
 
