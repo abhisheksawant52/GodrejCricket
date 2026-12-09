@@ -101,7 +101,7 @@ export function LeagueFeatures({ admin = false, adminPass = '', rows = [], teams
   const addFixture = () => setContent(c => ({ ...c, schedule: [...c.schedule, { id: makeId(), date: '', time: '', home: '', away: '', venue: '', status: 'Upcoming', homeScore: '', awayScore: '', winner: '', result: '' }] }));
   const addAnnouncement = () => setContent(c => ({ ...c, announcements: [...c.announcements, { id: makeId(), title: '', message: '', date: new Date().toISOString().slice(0, 10), active: true }] }));
   return <>
-    <section className="league-updates wrap" aria-label="Match schedule and announcements">
+    {((content.schedule.length > 0) || content.announcements.some(a => a.active)) && <section className="league-updates wrap" aria-label="Match schedule and announcements">
       <div className="league-updates-heading"><div><span className="section-tag"><CalendarDays size={14} /> GNPL 2026 / LEAGUE UPDATES</span><h2>Fixtures & <em>updates.</em></h2></div></div>
       <div className="league-updates-grid">
         <section className="league-feature-panel"><h3><CalendarDays size={18} /> Match schedule & results</h3>{content.schedule.length ? <div className="league-fixture-list">{content.schedule.slice().sort((a,b) => a.date.localeCompare(b.date)).map(f => <article className="league-fixture" key={f.id}><div><small>{f.date}{f.time ? ` · ${f.time}` : ''} · {f.venue || 'Venue to be announced'}</small><strong>{f.home} <span>vs</span> {f.away}</strong>{f.status === 'Completed' && <p>{f.homeScore || '—'} : {f.awayScore || '—'}{f.result ? ` · ${f.result}` : ''}</p>}</div><b className={f.status === 'Completed' ? 'fixture-complete' : ''}>{f.status}</b></article>)}</div> : <p className="league-empty">Match fixtures and team timings are yet to be announced. Please check back soon.</p>}
@@ -109,7 +109,7 @@ export function LeagueFeatures({ admin = false, adminPass = '', rows = [], teams
         </section>
         <section className="league-feature-panel"><h3><Megaphone size={18} /> Announcements</h3>{content.announcements.filter(a => a.active).length ? <div className="league-announcements">{content.announcements.filter(a => a.active).map(a => <article key={a.id}><small>{a.date}</small><strong>{a.title}</strong><p>{a.message}</p></article>)}</div> : <p className="league-empty">Announcements are yet to be made. Please check back soon.</p>}</section>
       </div>
-    </section>
+    </section>}
     {admin && createPortal(editorOpen ? <div className="league-admin-overlay"><section className="admin-league-content"><button className="league-admin-close" type="button" onClick={() => setEditorOpen(false)} aria-label="Close league content editor">Ã—</button><header><div className="section-tag">ADMIN / LEAGUE CONTENT</div><h3>Fixtures & announcements</h3></header>
       <p className="league-editor-help">Change an existing match below or add a new fixture. Save updates to publish the schedule on the website.</p>
       <div className="admin-content-actions"><button type="button" onClick={addFixture}><Plus size={14} /> Add fixture</button><button type="button" onClick={addAnnouncement}><Plus size={14} /> Add announcement</button><button type="button" disabled={busy} onClick={() => save(content)}><Save size={14} /> {busy ? 'Savingâ€¦' : 'Save updates'}</button></div>
